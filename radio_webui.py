@@ -231,6 +231,9 @@ def periodic_oled_update():
             is_playing = (player_process is not None)
             oled.display_status(current_channel, is_playing)
             was_offline = False
+        if connected and current_channel and player_process and player_process.poll() is not None:
+            logging.warning(f"Stream megszakadt ({current_channel}), újraindítás...")
+            start_player(channels[current_channel])            
         time.sleep(5)
 
 def button_loop():
