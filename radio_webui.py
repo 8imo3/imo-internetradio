@@ -88,7 +88,7 @@ def start_player(url, retries=5):
                 if player_process:
                     player_process.terminate()
                     player_process.wait()
-                player_process = subprocess.Popen(["mpg123", "-b", "2048", "--reconnect", "-f", str(volume_level), url])
+                player_process = subprocess.Popen(["mpg123", "-b", "2048", "-f", str(volume_level), url])
             return True
         except Exception as e:
             logging.error(f"Lejátszó indítási hiba: {e}")
